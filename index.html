@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rota · Protocolo de Viagem</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg:#fbfbf9;
+    --card:#ffffff;
+    --ink:#1a1a18;
+    --sub:#6b6b66;
+    --faint:#9a9a94;
+    --line:#ececE6;
+    --line2:#e2e2db;
+    --accent:#1a1a18;
+    --gym:#111110;
+    --soft:#f4f4f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--ink);color:var(--bg)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* ===== TOPBAR ===== */
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(251,251,249,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:'Fraunces';font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .topnav{display:flex;gap:2px}
+  .topnav a{font-size:13px;color:var(--sub);text-decoration:none;transition:color .2s;padding:8px 14px;border-radius:8px}
+  .topnav a:hover{color:var(--ink)}
+  .topnav a.active{color:var(--ink);font-weight:500}
+  @media(max-width:760px){.topnav{display:none}}
+
+  /* ===== HERO ===== */
+  .hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:end}
+  .eyebrow{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:28px}
+  .hero h1{font-family:'Fraunces';font-weight:400;font-size:clamp(46px,7.5vw,86px);line-height:1.02;letter-spacing:-.025em}
+  .hero h1 em{font-style:italic;font-weight:500}
+  .hero-sub{margin-top:26px;max-width:460px;font-size:17px;color:var(--sub);line-height:1.6}
+  .hero-sub b{color:var(--ink);font-weight:500}
+
+  .today{background:var(--gym);color:#f4f4f0;border-radius:20px;padding:28px 26px}
+  .today .tl{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a82;margin-bottom:18px}
+  .today .tday{font-family:'Fraunces';font-weight:500;font-size:30px;line-height:1.05;letter-spacing:-.02em;margin-bottom:6px}
+  .today .tfocus{font-size:13.5px;color:#b4b4ac;margin-bottom:22px}
+  .today .tfocus b{color:#f4f4f0;font-weight:500}
+  .today .tbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#f4f4f0;color:#111110;font-weight:500;font-size:14px;padding:13px;border-radius:11px;text-decoration:none;transition:opacity .2s}
+  .today .tbtn:hover{opacity:.86}
+  .today .tmini{display:flex;gap:22px;margin-top:20px;padding-top:20px;border-top:1px solid #2a2a26}
+  .today .tmini .mn{font-family:'Fraunces';font-size:20px;font-weight:500}
+  .today .tmini .ml{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a82;margin-top:2px}
+
+  /* ===== SECTION ===== */
+  section{padding:80px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+  .head{margin-bottom:44px}
+  .head .idx{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;color:var(--faint);display:block;margin-bottom:14px}
+  .head h2{font-family:'Fraunces';font-weight:400;font-size:clamp(30px,4.5vw,46px);letter-spacing:-.02em;line-height:1.05}
+  .head h2 em{font-style:italic;font-weight:500}
+  .head .r{font-size:14px;color:var(--sub);margin-top:12px;max-width:440px}
+
+  /* ===== OBJETIVOS ===== */
+  .goals{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line2)}
+  .goal{padding:32px 26px 32px 0;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .goal:nth-child(4n){border-right:none;padding-right:0}
+  .goal .gn{font-family:'JetBrains Mono';font-size:12px;color:var(--faint);letter-spacing:.08em;margin-bottom:20px}
+  .goal h3{font-family:'Fraunces';font-weight:500;font-size:21px;letter-spacing:-.01em;margin-bottom:9px}
+  .goal p{font-size:13.5px;color:var(--sub);line-height:1.55}
+  @media(min-width:901px){.goal:nth-child(n+1){padding-left:26px}.goal:first-child,.goal:nth-child(1){padding-left:0}.goal{padding-left:26px}.goal:nth-child(4n+1){padding-left:0}}
+
+  /* ===== SEMANA ===== */
+  .legend{display:flex;gap:22px;margin-bottom:24px;flex-wrap:wrap;align-items:center}
+  .legend span{font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:8px}
+  .sq{width:11px;height:11px;border-radius:3px}
+  .sq.g{background:var(--gym)}
+  .sq.h{background:var(--card);border:1px solid var(--line2)}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .day{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:18px 15px;min-height:150px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .day:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.05)}
+  .day.gym{background:var(--gym);border-color:var(--gym);color:#f4f4f0}
+  .day .dow{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .day.gym .dow{color:#8a8a82}
+  .day .t{font-size:10px;letter-spacing:.04em;text-transform:uppercase;margin-top:9px;color:var(--faint)}
+  .day.gym .t{color:#8a8a82}
+  .day .fc{font-family:'Fraunces';font-weight:500;font-size:17px;line-height:1.1;margin-top:14px;letter-spacing:-.01em}
+  .day .sb{font-size:11.5px;color:var(--sub);margin-top:auto;padding-top:14px}
+  .day.gym .sb{color:#a4a49c}
+
+  /* ===== CASA ===== */
+  .drills{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .drill{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:30px 28px}
+  .drill .dh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:3px}
+  .drill h3{font-family:'Fraunces';font-weight:500;font-size:23px;letter-spacing:-.01em}
+  .drill .tagd{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);background:var(--soft);padding:5px 10px;border-radius:100px}
+  .drill .dm{font-size:12.5px;color:var(--sub);margin:6px 0 20px}
+  .ex{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:14px}
+  .ex:last-child{border-bottom:none}
+  .ex .nm{font-size:14px;font-weight:450}
+  .ex .nm small{display:block;color:var(--faint);font-size:11.5px;margin-top:2px}
+  .ex .rx{font-family:'JetBrains Mono';font-size:12.5px;color:var(--sub);white-space:nowrap}
+
+  /* ===== CICLO ===== */
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .phase{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:26px 24px 28px;position:relative}
+  .phase.hot{background:var(--gym);border-color:var(--gym);color:#f4f4f0}
+  .phase .wk{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .phase.hot .wk{color:#8a8a82}
+  .phase .bar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin:16px 0 20px}
+  .phase.hot .bar{background:#2a2a26}
+  .phase .bar i{display:block;height:100%;background:var(--ink)}
+  .phase.hot .bar i{background:#f4f4f0}
+  .phase h3{font-family:'Fraunces';font-weight:500;font-size:24px;letter-spacing:-.01em;margin-bottom:10px}
+  .phase p{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .phase.hot p{color:#b4b4ac}
+  .phase ul{list-style:none;margin-top:16px}
+  .phase li{font-size:12.5px;padding:5px 0;color:var(--sub);border-top:1px solid var(--line)}
+  .phase.hot li{color:#b4b4ac;border-color:#2a2a26}
+
+  /* ===== CARDIO ===== */
+  .cardio{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+  .cardio-main{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:34px 30px}
+  .cardio-main>p{font-family:'Fraunces';font-weight:400;font-size:19px;line-height:1.45;letter-spacing:-.01em;margin-bottom:24px;color:var(--ink)}
+  .walk{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+  .walk:last-child{border-bottom:none}
+  .walk .wn{font-size:15px;font-weight:450}
+  .walk .wn small{display:block;color:var(--faint);font-size:12px;margin-top:3px}
+  .walk .wv{font-family:'JetBrains Mono';font-size:13px;color:var(--sub)}
+  .cardio-side{background:var(--soft);border-radius:18px;padding:34px 30px}
+  .cardio-side h3{font-family:'Fraunces';font-weight:500;font-size:21px;margin-bottom:20px;letter-spacing:-.01em}
+  .cardio-side .row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line2)}
+  .cardio-side .row:last-child{border-bottom:none}
+  .cardio-side .row span:first-child{font-size:14px;color:var(--sub)}
+  .cardio-side .row span:last-child{font-family:'Fraunces';font-size:18px;font-weight:500}
+
+  /* ===== CHECKLIST ===== */
+  .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .check{background:var(--card);border:1px solid var(--line2);border-radius:13px;padding:20px 18px;display:flex;gap:13px;align-items:center;cursor:pointer;transition:border-color .2s;user-select:none}
+  .check:hover{border-color:var(--faint)}
+  .check .box{width:22px;height:22px;border:1.5px solid var(--line2);border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+  .check .box svg{opacity:0;transition:opacity .2s}
+  .check.on .box{background:var(--ink);border-color:var(--ink)}
+  .check.on .box svg{opacity:1}
+  .check span{font-size:14px;font-weight:450}
+  .check.on span{color:var(--faint);text-decoration:line-through}
+  .progress-wrap{margin-top:24px;display:flex;align-items:center;gap:18px}
+  .progress-track{flex:1;height:6px;background:var(--soft);border-radius:5px;overflow:hidden}
+  .progress-track i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s cubic-bezier(.4,0,.2,1)}
+  .progress-num{font-family:'JetBrains Mono';font-size:13px;color:var(--sub);white-space:nowrap}
+  .reset{background:none;border:1px solid var(--line2);color:var(--sub);font-size:12px;padding:8px 14px;border-radius:8px;cursor:pointer;transition:border-color .2s,color .2s}
+  .reset:hover{color:var(--ink);border-color:var(--faint)}
+
+  /* ===== FOOTER ===== */
+  footer{padding:88px 0 96px;text-align:center}
+  footer .fbig{font-family:'Fraunces';font-weight:400;font-size:clamp(38px,7vw,72px);letter-spacing:-.025em;line-height:1.05}
+  footer .fbig em{font-style:italic;font-weight:500}
+  footer p{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:22px}
+
+  /* ===== MENU DE VARIAÇÕES ===== */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+  .tab{font-size:13.5px;color:var(--sub);background:var(--card);border:1px solid var(--line2);padding:10px 18px;border-radius:100px;cursor:pointer;transition:all .2s;user-select:none;font-family:inherit}
+  .tab:hover{border-color:var(--faint)}
+  .tab.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .menu-panel{display:none}
+  .menu-panel.show{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .menu-intro{font-size:14px;color:var(--sub);margin-bottom:22px;max-width:560px}
+  .variants{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .variant{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:26px 24px;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+  .variant:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.05)}
+  .variant .vlvl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;width:fit-content;margin-bottom:16px}
+  .vlvl.easy{background:#eef3ec;color:#4a6b45}
+  .vlvl.mid{background:#f3f0e8;color:#8a6d2f}
+  .vlvl.hard{background:#1a1a18;color:#f4f4f0}
+  .variant h4{font-family:'Fraunces';font-weight:500;font-size:20px;letter-spacing:-.01em;margin-bottom:5px}
+  .variant .vmeta{font-size:12px;color:var(--faint);margin-bottom:18px}
+  .variant .vex{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);gap:12px;font-size:13.5px}
+  .variant .vex:last-of-type{border-bottom:none}
+  .variant .vex .vn{font-weight:450}
+  .variant .vex .vr{font-family:'JetBrains Mono';font-size:12px;color:var(--sub);white-space:nowrap}
+  .variant .vtag{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);font-style:italic}
+
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero{padding:60px 0 52px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .goals{grid-template-columns:1fr 1fr}
+    .goal{padding:26px 20px!important;border-right:1px solid var(--line2)}
+    .goal:nth-child(2n){border-right:none;padding-right:20px!important}
+    .goal:nth-child(2n+1){padding-left:0!important}
+    .drills{grid-template-columns:1fr}
+    .phases{grid-template-columns:1fr 1fr}
+    .cardio{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr 1fr}
+    .week{display:flex;overflow-x:auto;gap:10px;padding-bottom:14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .week::-webkit-scrollbar{height:4px}
+    .week::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+    .day{flex:0 0 146px;scroll-snap-align:start}
+  }
+  @media(max-width:520px){
+    .goals{grid-template-columns:1fr}
+    .goal{border-right:none!important;padding-right:0!important}
+    .phases{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Rota</div>
+    <nav class="topnav" id="topnav">
+      <a href="#obj">Alvos</a>
+      <a href="#semana">Semana</a>
+      <a href="#casa">Casa</a>
+      <a href="#menu">Menu</a>
+      <a href="#ciclo">Ciclo</a>
+      <a href="#cardio">Cardio</a>
+      <a href="#hoje">Hoje</a>
+    </nav>
+    <div class="mono" style="font-size:12px;color:var(--faint)">Europa · 2026</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Protocolo em viagem</div>
+        <h1>Treino <em>todo</em><br>dia da semana</h1>
+        <p class="hero-sub">Sete dias em movimento — <b>3 na academia, 4 em casa</b>. Massa, abdominal, resistência e pernas prontas pra andar a cidade inteira.</p>
+      </div>
+      <div class="today">
+        <div class="tl">Treino de hoje</div>
+        <div class="tday" id="tName">—</div>
+        <div class="tfocus" id="tFocus">—</div>
+        <a href="#casa" class="tbtn" id="tBtn">Ver treino →</a>
+        <div class="tmini">
+          <div><div class="mn">10–14k</div><div class="ml">Passos</div></div>
+          <div><div class="mn">3L</div><div class="ml">Água</div></div>
+          <div><div class="mn">3×</div><div class="ml">Kegel</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="obj">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">01 — Alvos</span><h2>O que cada treino <em>constrói</em></h2></div>
+    <div class="goals">
+      <div class="goal rv"><div class="gn">Massa</div><h3>Músculo</h3><p>Volume sobre o shape forte. Compostos pesados e carga progressiva na academia.</p></div>
+      <div class="goal rv"><div class="gn">Core</div><h3>Abdominal</h3><p>Circuito curto todo dia. Baixo volume que soma sem cansar o corpo.</p></div>
+      <div class="goal rv"><div class="gn">Controle</div><h3>Resistência sexual</h3><p>Assoalho pélvico, respiração e base cardiovascular — os pilares reais.</p></div>
+      <div class="goal rv"><div class="gn">Fôlego</div><h3>Caminhar longe</h3><p>Base aeróbica pra explorar o dia inteiro sem as pernas pesarem.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="semana">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">02 — A semana</span><h2>Split <em>empurrar · puxar · pernas</em></h2><div class="r">Três dias de academia intercalados com quatro de casa, sem sobrepor grupos musculares.</div></div>
+    <div class="legend rv"><span><i class="sq g"></i> Academia</span><span><i class="sq h"></i> Casa</span></div>
+    <div class="week" id="week">
+      <div class="day gym" data-day="1"><div class="dow">Seg</div><div class="t">Academia</div><div class="fc">Peito & Ombro</div><div class="sb">Empurrar + core</div></div>
+      <div class="day" data-day="2"><div class="dow">Ter</div><div class="t">Casa</div><div class="fc">Core & Cardio</div><div class="sb">Abdominal + HIIT</div></div>
+      <div class="day gym" data-day="3"><div class="dow">Qua</div><div class="t">Academia</div><div class="fc">Costas & Bíceps</div><div class="sb">Puxar + core</div></div>
+      <div class="day" data-day="4"><div class="dow">Qui</div><div class="t">Casa</div><div class="fc">Caminhada Longa</div><div class="sb">60–90 min</div></div>
+      <div class="day gym" data-day="5"><div class="dow">Sex</div><div class="t">Academia</div><div class="fc">Pernas & Glúteo</div><div class="sb">Base + resistência</div></div>
+      <div class="day" data-day="6"><div class="dow">Sáb</div><div class="t">Casa</div><div class="fc">Calistenia</div><div class="sb">Flexão + pélvico</div></div>
+      <div class="day" data-day="0"><div class="dow">Dom</div><div class="t">Casa</div><div class="fc">Mobilidade</div><div class="sb">Leve + alongar</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="casa">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">03 — Treino em casa</span><h2>Zero ou quase <em>zero equipamento</em></h2></div>
+    <div class="drills">
+      <div class="drill rv">
+        <div class="dh"><h3>Core & Cardio</h3><span class="tagd">Ter</span></div>
+        <div class="dm">25–30 min · 3 voltas · sem material</div>
+        <div class="ex"><div class="nm">Prancha<small>Corpo em linha reta</small></div><div class="rx">3×45s</div></div>
+        <div class="ex"><div class="nm">Abdominal remador<small>Tronco e joelhos juntos</small></div><div class="rx">3×20</div></div>
+        <div class="ex"><div class="nm">Prancha lateral<small>Cada lado</small></div><div class="rx">3×30s</div></div>
+        <div class="ex"><div class="nm">Mountain climbers<small>Ritmo alto</small></div><div class="rx">3×40s</div></div>
+        <div class="ex"><div class="nm">Burpee / Polichinelo<small>Alterna por volta</small></div><div class="rx">3×45s</div></div>
+      </div>
+      <div class="drill rv">
+        <div class="dh"><h3>Calistenia</h3><span class="tagd">Sáb</span></div>
+        <div class="dm">30–35 min · 4 voltas · peso do corpo</div>
+        <div class="ex"><div class="nm">Flexão<small>Peito reto, controlado</small></div><div class="rx">4×15</div></div>
+        <div class="ex"><div class="nm">Flexão diamante<small>Foco em tríceps</small></div><div class="rx">4×10</div></div>
+        <div class="ex"><div class="nm">Agachamento búlgaro<small>Apoio na cadeira</small></div><div class="rx">4×12</div></div>
+        <div class="ex"><div class="nm">Elevação de quadril<small>Contrai glúteo no topo</small></div><div class="rx">4×15</div></div>
+        <div class="ex"><div class="nm">Kegel + respiração<small>Assoalho pélvico 5s</small></div><div class="rx">3×12</div></div>
+      </div>
+      <div class="drill rv">
+        <div class="dh"><h3>Abdominal 6′</h3><span class="tagd">Diário</span></div>
+        <div class="dm">Toda manhã · sem descanso entre</div>
+        <div class="ex"><div class="nm">Abdominal tradicional</div><div class="rx">30s</div></div>
+        <div class="ex"><div class="nm">Bicicleta no ar</div><div class="rx">30s</div></div>
+        <div class="ex"><div class="nm">Elevação de pernas</div><div class="rx">30s</div></div>
+        <div class="ex"><div class="nm">Prancha</div><div class="rx">45s</div></div>
+        <div class="ex"><div class="nm">Repete o circuito</div><div class="rx">×2</div></div>
+      </div>
+      <div class="drill rv">
+        <div class="dh"><h3>Mobilidade</h3><span class="tagd">Dom</span></div>
+        <div class="dm">20 min · regenerativo · sem pressa</div>
+        <div class="ex"><div class="nm">Cadeia posterior</div><div class="rx">5min</div></div>
+        <div class="ex"><div class="nm">Abertura de quadril</div><div class="rx">4min</div></div>
+        <div class="ex"><div class="nm">Rotação de coluna</div><div class="rx">3min</div></div>
+        <div class="ex"><div class="nm">Respiração diafragmática<small>Controle e calma</small></div><div class="rx">4min</div></div>
+        <div class="ex"><div class="nm">Caminhada leve</div><div class="rx">20min</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">04 — Menu de treinos</span><h2>Varie pra <em>não enjoar</em></h2><div class="r">Cada dia tem várias versões. Rode entre elas semana a semana — o corpo responde melhor ao estímulo novo e a cabeça não cansa.</div></div>
+
+    <div class="tabs rv" id="menuTabs">
+      <button class="tab active" data-panel="p-peito">Peito & Ombro</button>
+      <button class="tab" data-panel="p-costas">Costas & Bíceps</button>
+      <button class="tab" data-panel="p-pernas">Pernas & Glúteo</button>
+      <button class="tab" data-panel="p-core">Core & Abdômen</button>
+      <button class="tab" data-panel="p-cardio">Cardio & HIIT</button>
+      <button class="tab" data-panel="p-flex">Flexão & Peito (casa)</button>
+    </div>
+
+    <!-- PEITO & OMBRO -->
+    <div class="menu-panel show" id="p-peito">
+      <p class="menu-intro">Dia de empurrar na academia. Alterne entre estas três montagens conforme a semana.</p>
+      <div class="variants">
+        <div class="variant">
+          <span class="vlvl easy">Base</span><h4>Força clássica</h4><div class="vmeta">Academia · 50 min</div>
+          <div class="vex"><span class="vn">Supino reto</span><span class="vr">4×8</span></div>
+          <div class="vex"><span class="vn">Supino inclinado halter</span><span class="vr">3×10</span></div>
+          <div class="vex"><span class="vn">Desenvolvimento ombro</span><span class="vr">3×10</span></div>
+          <div class="vex"><span class="vn">Elevação lateral</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Tríceps corda</span><span class="vr">3×12</span></div>
+          <div class="vtag">Foco em carga e progressão</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl mid">Volume</span><h4>Hipertrofia</h4><div class="vmeta">Academia · 55 min</div>
+          <div class="vex"><span class="vn">Supino inclinado</span><span class="vr">4×12</span></div>
+          <div class="vex"><span class="vn">Crucifixo máquina</span><span class="vr">3×15</span></div>
+          <div class="vex"><span class="vn">Desenvolvimento Arnold</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Elevação frontal</span><span class="vr">3×15</span></div>
+          <div class="vex"><span class="vn">Tríceps francês</span><span class="vr">3×15</span></div>
+          <div class="vtag">Mais repetições, menos descanso</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl hard">Intenso</span><h4>Push pesado</h4><div class="vmeta">Academia · 45 min</div>
+          <div class="vex"><span class="vn">Supino reto</span><span class="vr">5×5</span></div>
+          <div class="vex"><span class="vn">Supino militar em pé</span><span class="vr">4×6</span></div>
+          <div class="vex"><span class="vn">Paralelas (mergulho)</span><span class="vr">3×máx</span></div>
+          <div class="vex"><span class="vn">Elevação lateral drop-set</span><span class="vr">3×falha</span></div>
+          <div class="vtag">Carga alta, poucas repetições</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COSTAS & BÍCEPS -->
+    <div class="menu-panel" id="p-costas">
+      <p class="menu-intro">Dia de puxar. Três formas de atacar costas e bíceps sem repetir sempre igual.</p>
+      <div class="variants">
+        <div class="variant">
+          <span class="vlvl easy">Base</span><h4>Puxada larga</h4><div class="vmeta">Academia · 50 min</div>
+          <div class="vex"><span class="vn">Puxada frontal</span><span class="vr">4×10</span></div>
+          <div class="vex"><span class="vn">Remada curvada</span><span class="vr">4×10</span></div>
+          <div class="vex"><span class="vn">Remada baixa</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Rosca direta</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Rosca martelo</span><span class="vr">3×12</span></div>
+          <div class="vtag">Amplitude e controle</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl mid">Volume</span><h4>Densidade</h4><div class="vmeta">Academia · 55 min</div>
+          <div class="vex"><span class="vn">Barra fixa assistida</span><span class="vr">4×máx</span></div>
+          <div class="vex"><span class="vn">Remada unilateral halter</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Pulldown corda</span><span class="vr">3×15</span></div>
+          <div class="vex"><span class="vn">Rosca alternada</span><span class="vr">3×14</span></div>
+          <div class="vex"><span class="vn">Rosca concentrada</span><span class="vr">3×12</span></div>
+          <div class="vtag">Volume alto pra espessura</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl hard">Intenso</span><h4>Pull force</h4><div class="vmeta">Academia · 45 min</div>
+          <div class="vex"><span class="vn">Barra fixa</span><span class="vr">5×máx</span></div>
+          <div class="vex"><span class="vn">Remada cavalinho</span><span class="vr">4×8</span></div>
+          <div class="vex"><span class="vn">Levantamento terra</span><span class="vr">4×6</span></div>
+          <div class="vex"><span class="vn">Rosca barra W</span><span class="vr">4×8</span></div>
+          <div class="vtag">Base pesada, foco em força</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERNAS & GLÚTEO -->
+    <div class="menu-panel" id="p-pernas">
+      <p class="menu-intro">Pernas fortes seguram a caminhada longa. Alterne foco em força, resistência e explosão.</p>
+      <div class="variants">
+        <div class="variant">
+          <span class="vlvl easy">Base</span><h4>Força de base</h4><div class="vmeta">Academia · 55 min</div>
+          <div class="vex"><span class="vn">Agachamento livre</span><span class="vr">4×8</span></div>
+          <div class="vex"><span class="vn">Leg press</span><span class="vr">4×12</span></div>
+          <div class="vex"><span class="vn">Cadeira extensora</span><span class="vr">3×15</span></div>
+          <div class="vex"><span class="vn">Mesa flexora</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Panturrilha em pé</span><span class="vr">4×15</span></div>
+          <div class="vtag">Fundação de força</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl mid">Glúteo</span><h4>Foco posterior</h4><div class="vmeta">Academia · 50 min</div>
+          <div class="vex"><span class="vn">Elevação pélvica barra</span><span class="vr">4×12</span></div>
+          <div class="vex"><span class="vn">Stiff (terra romeno)</span><span class="vr">4×10</span></div>
+          <div class="vex"><span class="vn">Afundo caminhando</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Cadeira abdutora</span><span class="vr">3×20</span></div>
+          <div class="vex"><span class="vn">Panturrilha sentado</span><span class="vr">4×20</span></div>
+          <div class="vtag">Glúteo e posterior de coxa</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl hard">Resistência</span><h4>Pernas de aço</h4><div class="vmeta">Academia · 45 min</div>
+          <div class="vex"><span class="vn">Agachamento búlgaro</span><span class="vr">4×15</span></div>
+          <div class="vex"><span class="vn">Leg press pé alto</span><span class="vr">3×20</span></div>
+          <div class="vex"><span class="vn">Passada com salto</span><span class="vr">3×20</span></div>
+          <div class="vex"><span class="vn">Agachamento sumô</span><span class="vr">3×15</span></div>
+          <div class="vtag">Resistência pra andar o dia todo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORE -->
+    <div class="menu-panel" id="p-core">
+      <p class="menu-intro">Circuitos de abdômen sem equipamento. Troque o do dia pra não viciar o estímulo.</p>
+      <div class="variants">
+        <div class="variant">
+          <span class="vlvl easy">6 min</span><h4>Expresso</h4><div class="vmeta">Casa · sem descanso · ×2</div>
+          <div class="vex"><span class="vn">Abdominal tradicional</span><span class="vr">30s</span></div>
+          <div class="vex"><span class="vn">Bicicleta no ar</span><span class="vr">30s</span></div>
+          <div class="vex"><span class="vn">Elevação de pernas</span><span class="vr">30s</span></div>
+          <div class="vex"><span class="vn">Prancha</span><span class="vr">45s</span></div>
+          <div class="vtag">O básico pra manhã</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl mid">Oblíquos</span><h4>Cintura</h4><div class="vmeta">Casa · 3 voltas</div>
+          <div class="vex"><span class="vn">Prancha lateral (cada lado)</span><span class="vr">30s</span></div>
+          <div class="vex"><span class="vn">Russian twist</span><span class="vr">20</span></div>
+          <div class="vex"><span class="vn">Toque no calcanhar</span><span class="vr">30</span></div>
+          <div class="vex"><span class="vn">Bicycle crunch</span><span class="vr">40s</span></div>
+          <div class="vex"><span class="vn">Prancha com rotação</span><span class="vr">30s</span></div>
+          <div class="vtag">Foco em oblíquos e cintura</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl hard">Inferior</span><h4>Abdômen baixo</h4><div class="vmeta">Casa · 4 voltas</div>
+          <div class="vex"><span class="vn">Elevação de pernas retas</span><span class="vr">15</span></div>
+          <div class="vex"><span class="vn">Canivete (V-up)</span><span class="vr">12</span></div>
+          <div class="vex"><span class="vn">Hollow hold</span><span class="vr">40s</span></div>
+          <div class="vex"><span class="vn">Prancha + joelho ao peito</span><span class="vr">40s</span></div>
+          <div class="vtag">A parte mais difícil de definir</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDIO -->
+    <div class="menu-panel" id="p-cardio">
+      <p class="menu-intro">Opções de cardio pros dias de casa. Do leve ao intenso, escolha pelo pique do dia.</p>
+      <div class="variants">
+        <div class="variant">
+          <span class="vlvl easy">Leve</span><h4>Steady</h4><div class="vmeta">Casa/rua · 30–40 min</div>
+          <div class="vex"><span class="vn">Caminhada rápida</span><span class="vr">30min</span></div>
+          <div class="vex"><span class="vn">Ou corrida leve</span><span class="vr">contínuo</span></div>
+          <div class="vex"><span class="vn">Ritmo constante</span><span class="vr">zona 2</span></div>
+          <div class="vtag">Recuperação ativa, fôlego</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl mid">HIIT</span><h4>Intervalado</h4><div class="vmeta">Casa · 15 min · 5 voltas</div>
+          <div class="vex"><span class="vn">Polichinelo</span><span class="vr">40s</span></div>
+          <div class="vex"><span class="vn">Agachamento com salto</span><span class="vr">30s</span></div>
+          <div class="vex"><span class="vn">Mountain climbers</span><span class="vr">40s</span></div>
+          <div class="vex"><span class="vn">Descanso</span><span class="vr">30s</span></div>
+          <div class="vtag">Queima alta em pouco tempo</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl hard">Tabata</span><h4>Explosão</h4><div class="vmeta">Casa · 20 min · 8×20s</div>
+          <div class="vex"><span class="vn">Burpee</span><span class="vr">20/10</span></div>
+          <div class="vex"><span class="vn">Sprint no lugar</span><span class="vr">20/10</span></div>
+          <div class="vex"><span class="vn">Prancha com salto</span><span class="vr">20/10</span></div>
+          <div class="vex"><span class="vn">Agachamento salto</span><span class="vr">20/10</span></div>
+          <div class="vtag">Máxima intensidade</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLEXÃO -->
+    <div class="menu-panel" id="p-flex">
+      <p class="menu-intro">Peito em casa, só com o peso do corpo. Progrida a dificuldade sem precisar de peso.</p>
+      <div class="variants">
+        <div class="variant">
+          <span class="vlvl easy">Base</span><h4>Flexão padrão</h4><div class="vmeta">Casa · 4 voltas</div>
+          <div class="vex"><span class="vn">Flexão tradicional</span><span class="vr">4×15</span></div>
+          <div class="vex"><span class="vn">Flexão inclinada</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Flexão fechada</span><span class="vr">3×10</span></div>
+          <div class="vtag">Comece por aqui</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl mid">Ângulos</span><h4>Variada</h4><div class="vmeta">Casa · 4 voltas</div>
+          <div class="vex"><span class="vn">Flexão declinada (pés no sofá)</span><span class="vr">4×12</span></div>
+          <div class="vex"><span class="vn">Flexão diamante</span><span class="vr">3×10</span></div>
+          <div class="vex"><span class="vn">Flexão aberta</span><span class="vr">3×12</span></div>
+          <div class="vex"><span class="vn">Flexão arqueiro</span><span class="vr">3×8</span></div>
+          <div class="vtag">Atinge o peito de vários ângulos</div>
+        </div>
+        <div class="variant">
+          <span class="vlvl hard">Avançado</span><h4>Explosiva</h4><div class="vmeta">Casa · 4 voltas</div>
+          <div class="vex"><span class="vn">Flexão com palma (pliométrica)</span><span class="vr">4×8</span></div>
+          <div class="vex"><span class="vn">Flexão pseudo-planche</span><span class="vr">3×8</span></div>
+          <div class="vex"><span class="vn">Flexão hindu</span><span class="vr">3×10</span></div>
+          <div class="vex"><span class="vn">Flexão unilateral (progressão)</span><span class="vr">3×máx</span></div>
+          <div class="vtag">Força e potência de verdade</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="ciclo">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">05 — O ciclo</span><h2>Progressão de <em>quatro semanas</em></h2></div>
+    <div class="phases">
+      <div class="phase rv"><div class="wk">Semana 01</div><div class="bar"><i style="width:35%"></i></div><h3>Adaptar</h3><p>Pegar o ritmo diário e a técnica sem forçar.</p><ul><li>Cargas moderadas</li><li>Caminhadas 45–60 min</li><li>Abdominal 6′ diário</li></ul></div>
+      <div class="phase rv"><div class="wk">Semana 02</div><div class="bar"><i style="width:62%"></i></div><h3>Construir</h3><p>Subir carga e volume, corpo já respondendo.</p><ul><li>+1 série nos compostos</li><li>Caminhadas 60–75 min</li><li>+1 volta na calistenia</li></ul></div>
+      <div class="phase hot rv"><div class="wk">Semana 03 · pico</div><div class="bar"><i style="width:92%"></i></div><h3>Forçar</h3><p>Densidade máxima. Menos descanso, mais intensidade.</p><ul><li>Descanso 45–60s</li><li>Caminhadas 75–90 min</li><li>HIIT mais forte</li></ul></div>
+      <div class="phase rv"><div class="wk">Semana 04</div><div class="bar"><i style="width:42%"></i></div><h3>Aliviar</h3><p>Descarga pro corpo assimilar os ganhos.</p><ul><li>Volume reduzido</li><li>Caminhadas leves</li><li>Mobilidade e sono</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="cardio">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">06 — Cardio</span><h2>Andar <em>é treino</em></h2></div>
+    <div class="cardio">
+      <div class="cardio-main rv">
+        <p>Cada dia de exploração é resistência de graça. Ande muito, ande rápido, escolha ladeira e escadaria de propósito. A cidade é a esteira.</p>
+        <div class="walk"><div class="wn">Caminhada exploração<small>Ritmo de turista atento</small></div><div class="wv">60–90 min</div></div>
+        <div class="walk"><div class="wn">Caminhada rápida<small>Fôlego alto, quase suando</small></div><div class="wv">25–30 min</div></div>
+        <div class="walk"><div class="wn">Escada, nunca rolante<small>Ladeira sempre a favor</small></div><div class="wv">Sempre</div></div>
+        <div class="walk"><div class="wn">HIIT curto (terça)<small>Esforço e trote alternados</small></div><div class="wv">12–15 min</div></div>
+      </div>
+      <div class="cardio-side rv">
+        <h3>Metas do dia</h3>
+        <div class="row"><span>Passos</span><span>10–14k</span></div>
+        <div class="row"><span>Água</span><span>3 L</span></div>
+        <div class="row"><span>Proteína</span><span>1,8 g/kg</span></div>
+        <div class="row"><span>Sono</span><span>7–8 h</span></div>
+        <div class="row"><span>Kegel</span><span>3×</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hoje">
+  <div class="wrap">
+    <div class="head rv"><span class="idx">07 — Hoje</span><h2>Marque e <em>acompanhe</em> o dia</h2></div>
+    <div class="checks" id="checks">
+      <div class="check"><div class="box"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fbfbf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Treino do dia</span></div>
+      <div class="check"><div class="box"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fbfbf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Abdominal 6′</span></div>
+      <div class="check"><div class="box"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fbfbf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>10k+ passos</span></div>
+      <div class="check"><div class="box"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fbfbf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Kegel 3×</span></div>
+      <div class="check"><div class="box"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fbfbf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>3 L de água</span></div>
+      <div class="check"><div class="box"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-7" stroke="#fbfbf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Proteína</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><i id="pbar"></i></div>
+      <div class="progress-num" id="pnum">0 / 6</div>
+      <button class="reset" id="reset">Zerar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbig">Sem <em>desculpas</em></div>
+    <p>Constância &gt; intensidade</p>
+  </div>
+</footer>
+
+<script>
+  const plan={1:['Peito & Ombro','Academia · <b>empurrar + core</b>','#casa'],2:['Core & Cardio','Casa · <b>abdominal + HIIT</b>','#casa'],3:['Costas & Bíceps','Academia · <b>puxar + core</b>','#casa'],4:['Caminhada Longa','Casa · <b>60–90 min explorando</b>','#cardio'],5:['Pernas & Glúteo','Academia · <b>base + resistência</b>','#casa'],6:['Calistenia','Casa · <b>flexão + pélvico</b>','#casa'],0:['Mobilidade','Casa · <b>leve + alongar</b>','#casa']};
+  const d=new Date().getDay(),t=plan[d];
+  document.getElementById('tName').textContent=t[0];
+  document.getElementById('tFocus').innerHTML=t[1];
+  document.getElementById('tBtn').setAttribute('href',t[2]);
+  const todayEl=document.querySelector('.day[data-day="'+d+'"]');
+  if(todayEl){todayEl.style.boxShadow='0 0 0 2px var(--ink)';}
+
+  const checks=[...document.querySelectorAll('.check')];
+  const bar=document.getElementById('pbar'),num=document.getElementById('pnum');
+  function upd(){const done=checks.filter(c=>c.classList.contains('on')).length;bar.style.width=(done/checks.length*100)+'%';num.textContent=done+' / '+checks.length;}
+  checks.forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('on');upd();}));
+  document.getElementById('reset').addEventListener('click',()=>{checks.forEach(c=>c.classList.remove('on'));upd();});
+
+  // Menu de variações — troca de abas
+  const tabs=[...document.querySelectorAll('#menuTabs .tab')];
+  tabs.forEach(tab=>tab.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('show'));
+    document.getElementById(tab.dataset.panel).classList.add('show');
+  }));
+
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  const links=[...document.querySelectorAll('#topnav a')];
+  const spy=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>
